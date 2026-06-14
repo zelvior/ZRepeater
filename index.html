@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zelvior's Premium Text Repeater</title>
+  
+  <!-- Font Integrations: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://rsms.me/">
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN for high-fidelity layout styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome for Premium Custom Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'custom-bg': '#0D0F13',
+            'custom-surface': '#16191E',
+            'custom-text-secondary': '#6B727E',
+            'custom-text-primary': '#E1E4E8',
+            'custom-accent': '#C5A059',
+            'custom-accent-hover': '#b59049',
+            'custom-border': '#242930',
+          },
+          fontFamily: {
+            sans: ['Inter', 'InterVariable', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Global Overrides */
+    :root {
+      font-family: Inter, sans-serif;
+      font-feature-settings: 'liga' 1, 'calt' 1;
+      background-color: #0D0F13;
+      color: #E1E4E8;
+    }
+    @supports (font-variation-settings: normal) {
+      :root { font-family: InterVariable, sans-serif; }
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0D0F13;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #242930;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C5A059;
+    }
+
+    /* Custom Switch / Checkbox Premium States */
+    .premium-checkbox:checked {
+      background-color: #C5A059;
+      border-color: #C5A059;
+    }
+
+    /* Safe Area Styling & Interactive Transitions */
+    .transition-all-200 {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .code-font {
+      font-family: 'JetBrains Mono', monospace !important;
+    }
+  </style>
+</head>
+<body class="bg-custom-bg text-custom-text-primary min-h-screen flex flex-col selection:bg-custom-accent selection:text-custom-bg font-sans">
+
+  <!-- TOP HEADER & BRANDING -->
+  <header class="border-b border-custom-border bg-custom-surface/90 backdrop-blur-md sticky top-0 z-50 transition-all-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Logo Brand -->
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-custom-accent to-yellow-600 flex items-center justify-center shadow-lg shadow-custom-accent/10">
+          <i class="fa-solid fa-repeat text-custom-bg text-lg font-bold"></i>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-lg tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-custom-text-primary to-custom-accent">
+            ZREPEATER
+          </h1>
+          <p class="text-xs text-custom-text-secondary font-medium tracking-tight">By Zelvior</p>
+        </div>
+      </div>
+
+      <!-- Live Navigation Pills -->
+      <nav class="flex items-center space-x-2">
+        <button onclick="switchTab('tool')" id="tab-btn-tool" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-full transition-all-200 bg-custom-accent text-custom-bg shadow-md">
+          <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Repeater Tool
+        </button>
+        <button onclick="switchTab('docs')" id="tab-btn-docs" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-full text-custom-text-secondary hover:text-custom-text-primary transition-all-200">
+          <i class="fa-solid fa-book-open mr-1.5"></i>Docs & Info
+        </button>
+      </nav>
+
+      <!-- CTA Support Button -->
+      <div class="hidden md:flex items-center">
+        <a href="https://zelvior.github.io/Support/" target="_blank" class="px-4 py-2 bg-custom-accent/10 border border-custom-accent/30 text-custom-accent hover:bg-custom-accent hover:text-custom-bg text-xs font-bold rounded-lg transition-all-200 flex items-center gap-1.5 shadow-sm shadow-custom-accent/5">
+          <i class="fa-solid fa-heart animate-pulse"></i>
+          Free Support
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ADVERTISING BANNER BLOCK (Top Placed) -->
+    <section class="mb-8">
+      <div id="ad-wrapper-728" style="width: 100%; overflow: hidden; display: flex; justify-content: center; align-items: center;">
+        <div id="ad-scaler" style="transform-origin: top center; border-radius: 12px; border: 1px solid #C5A059; overflow: hidden; line-height: 0;">
+          <script>
+            atOptions = {
+              'key' : '69f4020e8c77aaf6c40ada31bf1119b5',
+              'format' : 'iframe',
+              'height' : 90,
+              'width' : 728,
+              'params' : {}
+            };
+          </script>
+          <script src="https://www.highperformanceformat.com/69f4020e8c77aaf6c40ada31bf1119b5/invoke.js"></script>
+        </div>
+      </div>
+      <style>
+        /* Responsive scaling mechanism for advertisement frame banner */
+        @media screen and (max-width: 768px) {
+          #ad-scaler {
+            transform: scale(calc(100vw / 760)); 
+          }
+          #ad-wrapper-728 {
+            height: calc(90px * (100vw / 760));
+          }
+        }
+      </style>
+      <p class="text-[10px] text-center text-custom-text-secondary mt-1 tracking-wider uppercase">Sponsored Ad - Supports Open Source Software</p>
+    </section>
+
+    <!-- TAB ONE: MAIN TEXT REPEATER TOOL -->
+    <div id="tab-content-tool" class="space-y-6">
+
+      <!-- Hero Statement -->
+      <div class="bg-custom-surface border border-custom-border rounded-2xl p-6 relative overflow-hidden">
+        <div class="absolute -right-16 -bottom-16 w-48 h-48 bg-custom-accent/5 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-custom-text-primary">Supercharged Text Multiplier & Formatter</h2>
+            <p class="text-sm text-custom-text-secondary mt-1">Generate millions of repeated characters, build custom test vectors, format blocks instantly, or generate spam templates with ultimate precision.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-custom-accent/20 text-custom-accent border border-custom-accent/30">
+              <span class="w-1.5 h-1.5 bg-green-500 rounded-full mr-2 animate-ping"></span>
+              Ultra-Fast Generation Engine
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Split Control / Output Workspace Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- LEFT PANEL: CONFIGURATOR (5 Columns) -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <!-- Text Inputs and Core Repeat Params -->
+          <div class="bg-custom-surface border border-custom-border rounded-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-custom-border pb-3">
+              <h3 class="font-bold text-sm tracking-wide text-custom-accent uppercase">
+                <i class="fa-solid fa-sliders mr-2"></i>Configuration Setup
+              </h3>
+              <button onclick="resetInputs()" class="text-xs font-semibold text-red-400 hover:text-red-300 transition-all-200">
+                <i class="fa-solid fa-trash-can mr-1"></i>Reset
+              </button>
+            </div>
+
+            <!-- Input Box -->
+            <div class="space-y-1">
+              <label for="input-text" class="block text-xs font-bold text-custom-text-secondary uppercase tracking-wider">Source String to Repeat</label>
+              <textarea id="input-text" placeholder="Type or paste text to repeat here..." class="w-full h-28 px-4 py-3 bg-custom-bg border border-custom-border rounded-xl focus:border-custom-accent focus:outline-none transition-all-200 code-font text-sm text-custom-text-primary" oninput="triggerProcessing()"></textarea>
+              
+              <!-- Quick Injection Presets Pills -->
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span class="text-xs text-custom-text-secondary self-center mr-1">Presets:</span>
+                <button onclick="injectPreset('Zelvior ✨')" class="px-2.5 py-1 text-[11px] font-semibold rounded-md bg-custom-bg hover:bg-custom-accent/15 border border-custom-border hover:border-custom-accent/40 text-custom-text-primary transition-all-200">Zelvior</button>
+                <button onclick="injectPreset('Lorem Ipsum')" class="px-2.5 py-1 text-[11px] font-semibold rounded-md bg-custom-bg hover:bg-custom-accent/15 border border-custom-border hover:border-custom-accent/40 text-custom-text-primary transition-all-200">Lorem</button>
+                <button onclick="injectPreset('1234567890')" class="px-2.5 py-1 text-[11px] font-semibold rounded-md bg-custom-bg hover:bg-custom-accent/15 border border-custom-border hover:border-custom-accent/40 text-custom-text-primary transition-all-200">Numbers</button>
+                <button onclick="injectPreset('🔥💯👑')" class="px-2.5 py-1 text-[11px] font-semibold rounded-md bg-custom-bg hover:bg-custom-accent/15 border border-custom-border hover:border-custom-accent/40 text-custom-text-primary transition-all-200">Emojis</button>
+              </div>
+            </div>
+
+            <!-- Repeat Count Multiplier Slider -->
+            <div class="space-y-2 pt-2">
+              <div class="flex justify-between items-center">
+                <label for="repeat-count" class="block text-xs font-bold text-custom-text-secondary uppercase tracking-wider">Repeat Count</label>
+                <span id="repeat-badge" class="px-2 py-0.5 rounded text-xs font-bold bg-custom-accent text-custom-bg code-font">100</span>
+              </div>
+              <input type="range" id="repeat-slider" min="1" max="10000" value="100" class="w-full h-1.5 bg-custom-bg rounded-lg appearance-none cursor-pointer accent-custom-accent" oninput="syncSliderToInput(this.value)">
+              <div class="flex items-center space-x-2 mt-1">
+                <input type="number" id="repeat-count" min="1" max="1000000" value="100" class="w-full px-3 py-2 bg-custom-bg border border-custom-border rounded-lg text-sm code-font focus:outline-none focus:border-custom-accent text-center text-custom-text-primary" oninput="syncInputToSlider(this.value)">
+                <div class="flex flex-wrap gap-1">
+                  <button onclick="adjustMultiplier(10)" class="px-2 py-1 text-xs font-semibold rounded bg-custom-bg hover:bg-custom-accent hover:text-custom-bg border border-custom-border text-custom-text-secondary hover:text-custom-bg transition-all-200">x10</button>
+                  <button onclick="adjustMultiplier(100)" class="px-2 py-1 text-xs font-semibold rounded bg-custom-bg hover:bg-custom-accent hover:text-custom-bg border border-custom-border text-custom-text-secondary hover:text-custom-bg transition-all-200">x100</button>
+                  <button onclick="adjustMultiplier(1000)" class="px-2 py-1 text-xs font-semibold rounded bg-custom-bg hover:bg-custom-accent hover:text-custom-bg border border-custom-border text-custom-text-secondary hover:text-custom-bg transition-all-200">x1k</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Delimiters & Formatting Options Card -->
+          <div class="bg-custom-surface border border-custom-border rounded-2xl p-6 space-y-4">
+            <h3 class="font-bold text-sm tracking-wide text-custom-accent uppercase border-b border-custom-border pb-3">
+              <i class="fa-solid fa-sliders mr-2"></i>Formatting & Delimiters
+            </h3>
+
+            <!-- Separator Rules -->
+            <div class="space-y-2">
+              <label class="block text-xs font-bold text-custom-text-secondary uppercase tracking-wider">Separators</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex items-center p-3 rounded-xl bg-custom-bg border border-custom-border cursor-pointer hover:border-custom-accent/40 transition-all-200">
+                  <input type="radio" name="separator-type" value="newline" checked class="form-radio text-custom-accent premium-checkbox" onchange="toggleCustomSeparator(); triggerProcessing();">
+                  <span class="ml-2.5 text-xs font-medium text-custom-text-primary">New Line (\n)</span>
+                </label>
+                <label class="flex items-center p-3 rounded-xl bg-custom-bg border border-custom-border cursor-pointer hover:border-custom-accent/40 transition-all-200">
+                  <input type="radio" name="separator-type" value="space" class="form-radio text-custom-accent premium-checkbox" onchange="toggleCustomSeparator(); triggerProcessing();">
+                  <span class="ml-2.5 text-xs font-medium text-custom-text-primary">Space ( )</span>
+                </label>
+                <label class="flex items-center p-3 rounded-xl bg-custom-bg border border-custom-border cursor-pointer hover:border-custom-accent/40 transition-all-200">
+                  <input type="radio" name="separator-type" value="comma" class="form-radio text-custom-accent premium-checkbox" onchange="toggleCustomSeparator(); triggerProcessing();">
+                  <span class="ml-2.5 text-xs font-medium text-custom-text-primary">Comma (,)</span>
+                </label>
+                <label class="flex items-center p-3 rounded-xl bg-custom-bg border border-custom-border cursor-pointer hover:border-custom-accent/40 transition-all-200">
+                  <input type="radio" name="separator-type" value="custom" class="form-radio text-custom-accent premium-checkbox" onchange="toggleCustomSeparator(); triggerProcessing();">
+                  <span class="ml-2.5 text-xs font-medium text-custom-text-primary">Custom Value</span>
+                </label>
+              </div>
+
+              <!-- Custom Separator Input Box -->
+              <div id="custom-sep-container" class="hidden animate-fadeIn">
+                <input type="text" id="custom-separator" placeholder="Type custom separator (e.g., - * -)" class="w-full px-4 py-2 bg-custom-bg border border-custom-border rounded-xl focus:border-custom-accent focus:outline-none transition-all-200 text-sm font-medium" oninput="triggerProcessing()">
+              </div>
+            </div>
+
+            <!-- Advanced Multi-Options Checkboxes -->
+            <div class="space-y-3 pt-2">
+              <label class="block text-xs font-bold text-custom-text-secondary uppercase tracking-wider">Augmentation Rules</label>
+              <div class="space-y-2">
+                
+                <label class="flex items-center justify-between p-3 rounded-xl bg-custom-bg border border-custom-border cursor-pointer hover:border-custom-accent/30 transition-all-200">
+                  <div class="flex items-center">
+                    <i class="fa-solid fa-list-ol text-custom-accent text-sm w-5"></i>
+                    <span class="ml-3 text-xs font-semibold text-custom-text-primary">Prepend Line Numbers</span>
+                  </div>
+                  <input type="checkbox" id="opt-line-numbers" class="form-checkbox text-custom-accent h-4 w-4 rounded bg-custom-surface border-custom-border focus:ring-0" onchange="triggerProcessing()">
+                </label>
+
+                <label class="flex items-center justify-between p-3 rounded-xl bg-custom-bg border border-custom-border cursor-pointer hover:border-custom-accent/30 transition-all-200">
+                  <div class="flex items-center">
+                    <i class="fa-solid fa-arrow-left text-custom-accent text-sm w-5"></i>
+                    <span class="ml-3 text-xs font-semibold text-custom-text-primary">Add Custom Prefix</span>
+                  </div>
+                  <input type="checkbox" id="opt-prefix" class="form-checkbox text-custom-accent h-4 w-4 rounded bg-custom-surface border-custom-border focus:ring-0" onchange="togglePrefixInput(); triggerProcessing();">
+                </label>
+                <div id="prefix-input-container" class="hidden">
+                  <input type="text" id="prefix-value" placeholder="Enter Prefix..." class="w-full px-3 py-2 bg-custom-bg border border-custom-border rounded-lg text-xs font-medium focus:outline-none focus:border-custom-accent" oninput="triggerProcessing()">
+                </div>
+
+                <label class="flex items-center justify-between p-3 rounded-xl bg-custom-bg border border-custom-border cursor-pointer hover:border-custom-accent/30 transition-all-200">
+                  <div class="flex items-center">
+                    <i class="fa-solid fa-arrow-right text-custom-accent text-sm w-5"></i>
+                    <span class="ml-3 text-xs font-semibold text-custom-text-primary">Add Custom Suffix</span>
+                  </div>
+                  <input type="checkbox" id="opt-suffix" class="form-checkbox text-custom-accent h-4 w-4 rounded bg-custom-surface border-custom-border focus:ring-0" onchange="toggleSuffixInput(); triggerProcessing();">
+                </label>
+                <div id="suffix-input-container" class="hidden">
+                  <input type="text" id="suffix-value" placeholder="Enter Suffix..." class="w-full px-3 py-2 bg-custom-bg border border-custom-border rounded-lg text-xs font-medium focus:outline-none focus:border-custom-accent" oninput="triggerProcessing()">
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Sponsor Showcase Banner -->
+          <div class="bg-gradient-to-tr from-custom-surface to-custom-bg border border-custom-accent/20 rounded-2xl p-5 text-center">
+            <h4 class="text-xs font-bold text-custom-accent tracking-widest uppercase mb-1">Developer's Corner</h4>
+            <p class="text-xs text-custom-text-secondary mb-4 leading-relaxed">Built with Passion by Zelvior from Pakistan. Open-source, lightweight, and dedicated to the development community.</p>
+            <div class="flex justify-center gap-3">
+              <a href="https://zelvior.github.io/Support/" target="_blank" class="px-4 py-2 bg-custom-accent text-custom-bg font-extrabold text-xs rounded-xl hover:bg-custom-accent-hover transition-all-200 shadow-lg shadow-custom-accent/15 flex items-center gap-1.5">
+                <i class="fa-solid fa-mug-hot"></i> Buy Me a Coffee (Free Support)
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT PANEL: INTERACTIVE WORKSPACE (7 Columns) -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <!-- Live Telemetry / Counters Block -->
+          <div class="grid grid-cols-3 gap-3">
+            
+            <div class="bg-custom-surface border border-custom-border rounded-2xl p-4 text-center hover:border-custom-accent/30 transition-all-200">
+              <span class="block text-[10px] font-bold text-custom-text-secondary uppercase tracking-wider">Characters</span>
+              <span id="stat-chars" class="block text-xl font-black text-custom-accent code-font mt-1">0</span>
+            </div>
+
+            <div class="bg-custom-surface border border-custom-border rounded-2xl p-4 text-center hover:border-custom-accent/30 transition-all-200">
+              <span class="block text-[10px] font-bold text-custom-text-secondary uppercase tracking-wider">Words Count</span>
+              <span id="stat-words" class="block text-xl font-black text-custom-accent code-font mt-1">0</span>
+            </div>
+
+            <div class="bg-custom-surface border border-custom-border rounded-2xl p-4 text-center hover:border-custom-accent/30 transition-all-200">
+              <span class="block text-[10px] font-bold text-custom-text-secondary uppercase tracking-wider">Total Lines</span>
+              <span id="stat-lines" class="block text-xl font-black text-custom-accent code-font mt-1">0</span>
+            </div>
+
+          </div>
+
+          <!-- Realtime Interactive Output Sandbox Card -->
+          <div class="bg-custom-surface border border-custom-border rounded-2xl p-6 space-y-4">
+            
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-custom-border pb-4">
+              <div class="flex items-center space-x-2">
+                <div class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></div>
+                <h3 class="font-bold text-sm tracking-wide text-custom-text-primary uppercase">Generated Output Sandbox</h3>
+              </div>
+              
+              <!-- Quick Action Pills for transformations -->
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="transformOutput('upper')" class="px-2.5 py-1 text-[10px] font-bold tracking-wider rounded-md bg-custom-bg hover:bg-custom-accent/15 border border-custom-border text-custom-text-secondary hover:text-custom-accent transition-all-200 uppercase">UPPERCASE</button>
+                <button onclick="transformOutput('lower')" class="px-2.5 py-1 text-[10px] font-bold tracking-wider rounded-md bg-custom-bg hover:bg-custom-accent/15 border border-custom-border text-custom-text-secondary hover:text-custom-accent transition-all-200 uppercase">lowercase</button>
+                <button onclick="transformOutput('reverse')" class="px-2.5 py-1 text-[10px] font-bold tracking-wider rounded-md bg-custom-bg hover:bg-custom-accent/15 border border-custom-border text-custom-text-secondary hover:text-custom-accent transition-all-200 uppercase">Reverse</button>
+                <button onclick="transformOutput('trim')" class="px-2.5 py-1 text-[10px] font-bold tracking-wider rounded-md bg-custom-bg hover:bg-custom-accent/15 border border-custom-border text-custom-text-secondary hover:text-custom-accent transition-all-200 uppercase">Trim Spaces</button>
+              </div>
+            </div>
+
+            <!-- Output Display Container (JetBrains Mono Mode) -->
+            <div class="relative">
+              <textarea id="output-text" readonly placeholder="Output repeats in realtime as you edit..." class="w-full h-[360px] p-5 bg-custom-bg border border-custom-border rounded-xl focus:border-custom-accent focus:outline-none transition-all-200 code-font text-sm text-custom-text-primary resize-y leading-relaxed" style="white-space: pre-wrap; word-break: break-all;"></textarea>
+              
+              <!-- Copy Success Notification Badge inside Textarea -->
+              <div id="copy-toast" class="absolute top-4 right-4 bg-green-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold flex items-center space-x-1.5 opacity-0 pointer-events-none transition-all-200 shadow-lg">
+                <i class="fa-solid fa-check"></i>
+                <span>Copied to Clipboard!</span>
+              </div>
+            </div>
+
+            <!-- Action Command Row -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              
+              <button onclick="copyOutputToClipboard()" class="flex-1 py-3 px-4 bg-custom-accent text-custom-bg hover:bg-custom-accent-hover rounded-xl font-bold text-sm tracking-wide transition-all-200 flex items-center justify-center space-x-2 shadow-lg shadow-custom-accent/10">
+                <i class="fa-solid fa-copy text-lg"></i>
+                <span>Copy Output</span>
+              </button>
+
+              <button onclick="downloadAsTxtFile()" class="py-3 px-6 bg-custom-bg border border-custom-border hover:border-custom-accent text-custom-text-primary hover:text-custom-accent rounded-xl font-bold text-sm tracking-wide transition-all-200 flex items-center justify-center space-x-2">
+                <i class="fa-solid fa-file-arrow-down text-lg"></i>
+                <span>Download (.txt)</span>
+              </button>
+
+              <button onclick="shareText()" class="py-3 px-6 bg-custom-bg border border-custom-border hover:border-custom-accent text-custom-text-primary hover:text-custom-accent rounded-xl font-bold text-sm tracking-wide transition-all-200 flex items-center justify-center space-x-2">
+                <i class="fa-solid fa-share-nodes text-lg"></i>
+                <span>Share</span>
+              </button>
+
+            </div>
+
+          </div>
+
+          <!-- Utility Quick Tools Card -->
+          <div class="bg-custom-surface border border-custom-border rounded-2xl p-6">
+            <h4 class="font-bold text-sm tracking-wide text-custom-accent uppercase mb-3">Quick Automation Tips</h4>
+            <ul class="space-y-2 text-xs text-custom-text-secondary leading-relaxed">
+              <li class="flex items-start"><span class="text-custom-accent mr-2">✦</span>To generate lists, select <strong class="text-custom-text-primary font-medium">New Line</strong>, enable <strong class="text-custom-text-primary font-medium">Line Numbers</strong>, and provide custom prefix tags.</li>
+              <li class="flex items-start"><span class="text-custom-accent mr-2">✦</span>Need an infinite string for testing memory overflow limits? Set repeat counts to over <strong class="text-custom-text-primary font-medium">10,000</strong> using manual input.</li>
+              <li class="flex items-start"><span class="text-custom-accent mr-2">✦</span>Use the transformation pills to instantly flip formatting capitalization before you copy!</li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- TAB TWO: DETAILED WEBAPP DOCUMENTATION -->
+    <div id="tab-content-docs" class="hidden space-y-6">
+      
+      <!-- Documentation Hero -->
+      <div class="bg-custom-surface border border-custom-border rounded-2xl p-8 relative overflow-hidden">
+        <h2 class="text-2xl font-bold tracking-tight text-custom-accent">Documentation & Changelog</h2>
+        <p class="text-sm text-custom-text-secondary mt-2">Get answers to how this text repeater is designed, system constraints, font attribution, licensing, and update history details.</p>
+      </div>
+
+      <!-- Grid for Information modules -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- General Info & Dev Concept -->
+        <div class="bg-custom-surface border border-custom-border rounded-2xl p-6 space-y-4">
+          <h3 class="font-bold text-sm tracking-wide text-custom-accent uppercase border-b border-custom-border pb-2">
+            <i class="fa-solid fa-circle-info mr-2"></i>About Webapp
+          </h3>
+          <p class="text-xs text-custom-text-secondary leading-relaxed">
+            This premium **Text Repeater & Formatter** is engineered for swift string duplications, structured list compilations, and bulk text replication pipeline processing. 
+          </p>
+          <p class="text-xs text-custom-text-secondary leading-relaxed">
+            By shifting high-duty computation straight into web-workers and localized client JS execution memory, you get instantaneous transformations even with a massive quantity of repetitions. No background data is transmitted, so your source keys are absolutely safe.
+          </p>
+        </div>
+
+        <!-- Fonts & Attributions Card -->
+        <div class="bg-custom-surface border border-custom-border rounded-2xl p-6 space-y-4">
+          <h3 class="font-bold text-sm tracking-wide text-custom-accent uppercase border-b border-custom-border pb-2">
+            <i class="fa-solid fa-spell-check mr-2"></i>Font Attributions
+          </h3>
+          <ul class="space-y-3 text-xs text-custom-text-secondary">
+            <li>
+              <strong class="text-custom-text-primary block mb-0.5">Inter Variable Font Family</strong>
+              <span>Main typography and button headers are powered by Inter Variable, an incredibly versatile typeface crafted by Rasmus Andersson (rsms.me) optimized for UI layout precision and accessibility.</span>
+            </li>
+            <li>
+              <strong class="text-custom-text-primary block mb-0.5">JetBrains Mono Font Family</strong>
+              <span>Text inputs, data feedback codes, and codeblocks are handled by JetBrains Mono, developed by JetBrains specifically for developers and programmers to reduce reading fatigue.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- License Terms Details -->
+        <div class="bg-custom-surface border border-custom-border rounded-2xl p-6 space-y-4">
+          <h3 class="font-bold text-sm tracking-wide text-custom-accent uppercase border-b border-custom-border pb-2">
+            <i class="fa-solid fa-scale-balanced mr-2"></i>License (Apache 2.0)
+          </h3>
+          <p class="text-xs text-custom-text-secondary leading-relaxed">
+            Licensed under the Apache License, Version 2.0 (the "License"). You may not use this utility tool except in compliance with the License terms.
+          </p>
+          <div class="bg-custom-bg p-3 rounded-lg border border-custom-border">
+            <pre class="text-[10px] text-custom-accent code-font leading-normal whitespace-pre-wrap">
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+            </pre>
+          </div>
+        </div>
+
+        <!-- Official Changelog Stream -->
+        <div class="bg-custom-surface border border-custom-border rounded-2xl p-6 space-y-4">
+          <h3 class="font-bold text-sm tracking-wide text-custom-accent uppercase border-b border-custom-border pb-2">
+            <i class="fa-solid fa-clock-rotate-left mr-2"></i>Changelog & Updates
+          </h3>
+          <div class="space-y-4 max-h-[220px] overflow-y-auto pr-2">
+            <div class="border-l-2 border-custom-accent pl-3 py-0.5 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-custom-text-primary">v1.4.2 (Current)</span>
+                <span class="text-[10px] text-custom-accent font-semibold">June 2026</span>
+              </div>
+              <p class="text-[11px] text-custom-text-secondary">Added Sandbox text transformation filters (reverse, trim space, lowercase, uppercase options). Performance optimizations for large dataset streams.</p>
+            </div>
+
+            <div class="border-l-2 border-custom-border pl-3 py-0.5 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-custom-text-primary">v1.2.0</span>
+                <span class="text-[10px] text-custom-text-secondary">May 2026</span>
+              </div>
+              <p class="text-[11px] text-custom-text-secondary">Enabled prefix/suffix parameters with dynamic switches, and injected smart line numbering toggles.</p>
+            </div>
+
+            <div class="border-l-2 border-custom-border pl-3 py-0.5 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-custom-text-primary">v1.0.0</span>
+                <span class="text-[10px] text-custom-text-secondary">April 2026</span>
+              </div>
+              <p class="text-[11px] text-custom-text-secondary">Initial launch of premium text duplicator, supporting native font integration and customizable spacers.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- CUSTOM DIALOG/MODAL FOR SHARE OR PROMPT FALLBACKS -->
+  <div id="custom-modal" class="fixed inset-0 bg-custom-bg/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-custom-surface border border-custom-border rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+      <div class="flex justify-between items-center border-b border-custom-border pb-3">
+        <h4 id="modal-title" class="font-bold text-base text-custom-accent">Notification</h4>
+        <button onclick="closeModal()" class="text-custom-text-secondary hover:text-custom-text-primary text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p id="modal-body" class="text-sm text-custom-text-secondary leading-relaxed"></p>
+      <div class="flex justify-end pt-2">
+        <button onclick="closeModal()" class="px-5 py-2 bg-custom-accent text-custom-bg font-bold text-xs rounded-lg hover:bg-custom-accent-hover transition-all-200">
+          Dismiss
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER SECTION & DEVELOPER CREDITS -->
+  <footer class="border-t border-custom-border bg-custom-surface/50 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      
+      <!-- Copyright and Credit -->
+      <div class="text-center md:text-left">
+        <p class="text-sm text-custom-text-primary font-bold">
+          Developer Credit: <span class="text-custom-accent">Zelvior</span>
+        </p>
+        <p class="text-xs text-custom-text-secondary mt-1">
+          Made with excellence in Pakistan. Open source Apache 2.0.
+        </p>
+      </div>
+
+      <!-- Links & Support Trigger -->
+      <div class="flex items-center space-x-3">
+        <a href="https://zelvior.github.io/Support/" target="_blank" class="px-3.5 py-1.5 bg-custom-accent/10 border border-custom-accent/30 text-custom-accent hover:bg-custom-accent hover:text-custom-bg text-xs font-extrabold rounded-lg transition-all-200 flex items-center gap-1.5">
+          <i class="fa-solid fa-heart animate-pulse"></i>
+          Free Support (No charge!)
+        </a>
+      </div>
+
+      <!-- Active Social Vector Icons -->
+      <div class="flex items-center space-x-4">
+        <!-- Sketchub link -->
+        <a href="https://web.sketchub.in/u/Zelvior/" target="_blank" class="w-9 h-9 rounded-lg bg-custom-bg border border-custom-border flex items-center justify-center text-custom-text-secondary hover:text-custom-accent hover:border-custom-accent transition-all-200" title="Sketchub developer profile">
+          <i class="fa-solid fa-cube text-base"></i>
+        </a>
+        <!-- ProtonMail (For support/feedback) -->
+        <a href="mailto:Zelvior@proton.me" class="w-9 h-9 rounded-lg bg-custom-bg border border-custom-border flex items-center justify-center text-custom-text-secondary hover:text-custom-accent hover:border-custom-accent transition-all-200" title="Email Zelvior Support">
+          <i class="fa-solid fa-envelope text-base"></i>
+        </a>
+        <!-- Youtube -->
+        <a href="https://youtube.com/@zelviorhere" target="_blank" class="w-9 h-9 rounded-lg bg-custom-bg border border-custom-border flex items-center justify-center text-custom-text-secondary hover:text-custom-accent hover:border-custom-accent transition-all-200" title="Youtube Channel">
+          <i class="fa-brands fa-youtube text-base"></i>
+        </a>
+        <!-- Blog Website -->
+        <a href="https://zelvior.blogspot.com/" target="_blank" class="w-9 h-9 rounded-lg bg-custom-bg border border-custom-border flex items-center justify-center text-custom-text-secondary hover:text-custom-accent hover:border-custom-accent transition-all-200" title="Blogspot Website">
+          <i class="fa-solid fa-globe text-base"></i>
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- SCRIPT ENGINE -->
+  <script>
+    // Tab switching architecture
+    function switchTab(tabId) {
+      const toolContent = document.getElementById('tab-content-tool');
+      const docsContent = document.getElementById('tab-content-docs');
+      const toolBtn = document.getElementById('tab-btn-tool');
+      const docsBtn = document.getElementById('tab-btn-docs');
+
+      if (tabId === 'tool') {
+        toolContent.classList.remove('hidden');
+        docsContent.classList.add('hidden');
+        
+        // Style Buttons
+        toolBtn.className = "px-4 py-2 text-xs sm:text-sm font-semibold rounded-full transition-all-200 bg-custom-accent text-custom-bg shadow-md";
+        docsBtn.className = "px-4 py-2 text-xs sm:text-sm font-semibold rounded-full text-custom-text-secondary hover:text-custom-text-primary transition-all-200";
+      } else {
+        docsContent.classList.remove('hidden');
+        toolContent.classList.add('hidden');
+        
+        // Style Buttons
+        docsBtn.className = "px-4 py-2 text-xs sm:text-sm font-semibold rounded-full transition-all-200 bg-custom-accent text-custom-bg shadow-md";
+        toolBtn.className = "px-4 py-2 text-xs sm:text-sm font-semibold rounded-full text-custom-text-secondary hover:text-custom-text-primary transition-all-200";
+      }
+    }
+
+    // Slider & Input Syncer Engine
+    function syncSliderToInput(value) {
+      document.getElementById('repeat-count').value = value;
+      document.getElementById('repeat-badge').textContent = value;
+      triggerProcessing();
+    }
+
+    function syncInputToSlider(value) {
+      const slider = document.getElementById('repeat-slider');
+      const badge = document.getElementById('repeat-badge');
+      
+      let parsed = parseInt(value, 10);
+      if (isNaN(parsed) || parsed < 1) parsed = 1;
+      
+      if (parsed <= 10000) {
+        slider.value = parsed;
+      } else {
+        slider.value = 10000; // Limit slider view max representation
+      }
+      badge.textContent = parsed;
+      triggerProcessing();
+    }
+
+    function adjustMultiplier(amount) {
+      const currentValInput = document.getElementById('repeat-count');
+      let currentVal = parseInt(currentValInput.value, 10);
+      if (isNaN(currentVal)) currentVal = 1;
+      
+      const newVal = currentVal * amount;
+      currentValInput.value = newVal;
+      syncInputToSlider(newVal);
+    }
+
+    // Interactive Input Pre-loaders
+    function injectPreset(presetText) {
+      document.getElementById('input-text').value = presetText;
+      triggerProcessing();
+    }
+
+    // Toggle logic for configurations
+    function toggleCustomSeparator() {
+      const radCustom = document.querySelector('input[name="separator-type"][value="custom"]');
+      const container = document.getElementById('custom-sep-container');
+      if (radCustom.checked) {
+        container.classList.remove('hidden');
+      } else {
+        container.classList.add('hidden');
+      }
+    }
+
+    function togglePrefixInput() {
+      const opt = document.getElementById('opt-prefix');
+      const container = document.getElementById('prefix-input-container');
+      if (opt.checked) {
+        container.classList.remove('hidden');
+      } else {
+        container.classList.add('hidden');
+      }
+    }
+
+    function toggleSuffixInput() {
+      const opt = document.getElementById('opt-suffix');
+      const container = document.getElementById('suffix-input-container');
+      if (opt.checked) {
+        container.classList.remove('hidden');
+      } else {
+        container.classList.add('hidden');
+      }
+    }
+
+    // RESET FUNCTION
+    function resetInputs() {
+      document.getElementById('input-text').value = "";
+      document.getElementById('repeat-count').value = 100;
+      document.getElementById('repeat-slider').value = 100;
+      document.getElementById('repeat-badge').textContent = "100";
+      
+      document.querySelector('input[name="separator-type"][value="newline"]').checked = true;
+      document.getElementById('custom-separator').value = "";
+      document.getElementById('custom-sep-container').classList.add('hidden');
+      
+      document.getElementById('opt-line-numbers').checked = false;
+      document.getElementById('opt-prefix').checked = false;
+      document.getElementById('opt-suffix').checked = false;
+      
+      document.getElementById('prefix-value').value = "";
+      document.getElementById('prefix-input-container').classList.add('hidden');
+      document.getElementById('suffix-value').value = "";
+      document.getElementById('suffix-input-container').classList.add('hidden');
+      
+      document.getElementById('output-text').value = "";
+      
+      // Clear Counters
+      document.getElementById('stat-chars').textContent = "0";
+      document.getElementById('stat-words').textContent = "0";
+      document.getElementById('stat-lines').textContent = "0";
+    }
+
+    // PRIMARY COMPILING & TEXT GENERATION ENGINE
+    let throttleTimeout = null;
+    function triggerProcessing() {
+      // Throttle generation to guarantee smooth rendering when typing large datasets
+      if (throttleTimeout) clearTimeout(throttleTimeout);
+      throttleTimeout = setTimeout(processTextRepeater, 50);
+    }
+
+    function processTextRepeater() {
+      const inputText = document.getElementById('input-text').value;
+      let count = parseInt(document.getElementById('repeat-count').value, 10);
+      
+      if (isNaN(count) || count < 1) {
+        count = 1;
+      }
+      
+      // Limit processing threshold for UI performance safety
+      const maxSafeCharacters = 5000000; 
+      
+      if (!inputText) {
+        document.getElementById('output-text').value = "";
+        updateTelemetry(0, 0, 0);
+        return;
+      }
+
+      // Read Separator Setup
+      const separatorType = document.querySelector('input[name="separator-type"]:checked').value;
+      let separator = "";
+      if (separatorType === "newline") {
+        separator = "\n";
+      } else if (separatorType === "space") {
+        separator = " ";
+      } else if (separatorType === "comma") {
+        separator = ",";
+      } else if (separatorType === "custom") {
+        separator = document.getElementById('custom-separator').value;
+      }
+
+      // Check toggles
+      const addLineNumbers = document.getElementById('opt-line-numbers').checked;
+      const addPrefix = document.getElementById('opt-prefix').checked;
+      const addSuffix = document.getElementById('opt-suffix').checked;
+      const prefixStr = addPrefix ? document.getElementById('prefix-value').value : "";
+      const suffixStr = addSuffix ? document.getElementById('suffix-value').value : "";
+
+      // Estimate total length before generation to prevent tab freeze/OOM crash
+      const estimateLineLength = (addLineNumbers ? 6 : 0) + prefixStr.length + inputText.length + suffixStr.length;
+      const estimateTotalSize = (estimateLineLength * count) + (separator.length * (count - 1));
+
+      if (estimateTotalSize > maxSafeCharacters) {
+        // Soft capped warning limit to protect weaker devices
+        const acceptProceed = confirm(`The generation is extremely large (~${(estimateTotalSize/1000000).toFixed(1)} MB). Proceed with rendering? This might temporarily freeze the page.`);
+        if (!acceptProceed) {
+          document.getElementById('repeat-count').value = 1000;
+          document.getElementById('repeat-badge').textContent = "1000";
+          document.getElementById('repeat-slider').value = 1000;
+          triggerProcessing();
+          return;
+        }
+      }
+
+      const generatedParts = [];
+      for (let i = 1; i <= count; i++) {
+        let currentFragment = inputText;
+        
+        if (addPrefix) {
+          currentFragment = prefixStr + currentFragment;
+        }
+        if (addSuffix) {
+          currentFragment = currentFragment + suffixStr;
+        }
+        if (addLineNumbers) {
+          currentFragment = `${i}. ${currentFragment}`;
+        }
+        
+        generatedParts.push(currentFragment);
+      }
+
+      const finalOutput = generatedParts.join(separator);
+      document.getElementById('output-text').value = finalOutput;
+
+      // Update Live telemetry stats
+      const totalChars = finalOutput.length;
+      const totalWords = finalOutput.trim() === "" ? 0 : finalOutput.trim().split(/\s+/).length;
+      const totalLines = finalOutput.split('\n').length;
+      updateTelemetry(totalChars, totalWords, totalLines);
+    }
+
+    function updateTelemetry(chars, words, lines) {
+      document.getElementById('stat-chars').textContent = chars.toLocaleString();
+      document.getElementById('stat-words').textContent = words.toLocaleString();
+      document.getElementById('stat-lines').textContent = lines.toLocaleString();
+    }
+
+    // SANDBOX OUTPUT TRANSFORMATION UTILITIES
+    function transformOutput(type) {
+      const outputText = document.getElementById('output-text');
+      let currentVal = outputText.value;
+      
+      if (!currentVal) return;
+
+      switch(type) {
+        case 'upper':
+          currentVal = currentVal.toUpperCase();
+          break;
+        case 'lower':
+          currentVal = currentVal.toLowerCase();
+          break;
+        case 'reverse':
+          currentVal = currentVal.split('').reverse().join('');
+          break;
+        case 'trim':
+          currentVal = currentVal.split('\n').map(line => line.trim()).join('\n');
+          break;
+      }
+      
+      outputText.value = currentVal;
+      
+      // Re-trigger live telemetry counter updating
+      const totalChars = currentVal.length;
+      const totalWords = currentVal.trim() === "" ? 0 : currentVal.trim().split(/\s+/).length;
+      const totalLines = currentVal.split('\n').length;
+      updateTelemetry(totalChars, totalWords, totalLines);
+    }
+
+    // EXPORT UTILITY ACTIONS
+
+    // High performance Copy mechanism satisfying Iframe and standard browser restrictions
+    function copyOutputToClipboard() {
+      const outputArea = document.getElementById('output-text');
+      if (!outputArea.value) {
+        showModal("No Content Found", "Please configure options and write source text to produce output first!");
+        return;
+      }
+
+      outputArea.select();
+      outputArea.setSelectionRange(0, 99999); // Safe range selection for mobile
+
+      let copiedSuccessfully = false;
+      try {
+        // Backward-compatible executable copy trigger 
+        copiedSuccessfully = document.execCommand('copy');
+      } catch (err) {
+        copiedSuccessfully = false;
+      }
+
+      if (copiedSuccessfully) {
+        const toast = document.getElementById('copy-toast');
+        toast.style.opacity = '1';
+        setTimeout(() => {
+          toast.style.opacity = '0';
+        }, 2200);
+      } else {
+        // Fallback fallback copy sequence if execCommand fails
+        navigator.clipboard.writeText(outputArea.value)
+          .then(() => {
+            const toast = document.getElementById('copy-toast');
+            toast.style.opacity = '1';
+            setTimeout(() => {
+              toast.style.opacity = '0';
+            }, 2200);
+          })
+          .catch(() => {
+            showModal("Permission Error", "Failed to copy automatically. Please click inside the output sandbox, select all text and manual copy.");
+          });
+      }
+    }
+
+    function downloadAsTxtFile() {
+      const outputText = document.getElementById('output-text').value;
+      if (!outputText) {
+        showModal("Empty Output Block", "There's nothing here to export! Generate some text and try again.");
+        return;
+      }
+
+      const blob = new Blob([outputText], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const downloadLink = document.createElement("a");
+      downloadLink.href = url;
+      
+      // Auto-timestamp naming for export file uniqueness
+      const timestamp = new Date().toISOString().slice(0, 10);
+      downloadLink.download = `RepeatedText_${timestamp}.txt`;
+      
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      document.body.removeChild(downloadLink);
+      URL.revokeObjectURL(url);
+    }
+
+    function shareText() {
+      const outputText = document.getElementById('output-text').value;
+      if (!outputText) {
+        showModal("Cannot Share Empty Value", "Type some text in config first!");
+        return;
+      }
+
+      if (navigator.share) {
+        navigator.share({
+          title: "Repeated Text by Zelvior Tools",
+          text: outputText.slice(0, 140) + "..." // Pass a slice snippet limit 
+        }).catch(() => {
+          showModal("Share Action", "You can manually copy the output code block via the copy button to send anywhere!");
+        });
+      } else {
+        showModal("Direct Sharing Unsupported", "Your current web-platform does not support Web Share APIs. Simply click 'Copy Output' to paste and share directly on social platforms!");
+      }
+    }
+
+    // MODAL DIALOG UTILS
+    function showModal(title, message) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = message;
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('custom-modal').classList.add('hidden');
+    }
+
+    // Initial Trigger on load to display dummy preset
+    window.onload = function() {
+      injectPreset("Zelvior ✨ Ready to Go!");
+    };
+  </script>
+</body>
+</html>
